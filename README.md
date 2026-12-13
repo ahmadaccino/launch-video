@@ -14,6 +14,7 @@ Every film is a HyperFrames project with the same scripts (`bun run dev`, `build
 | `firecrawl-video/` | Firecrawl's Black Friday deal-search launch film, rebuilt against `ref/source.mp4` (19 s, 60 fps). | `out/firecrawl-launch.mp4` |
 | `gemini-video/` | Google AI Studio's Gemini TTS launch film, rebuilt frame by frame against `ref/source.mp4` (92 s). | `out/gemini-video.mp4` |
 | `grokbot-video-2/` | The Grok Bot and Allo launch video, rebuilt against `ref/reference.mp4` (20 s). | `out/grokbot-allo.mp4` |
+| `launch-video-film/` | The launch film for this repository: 21.2 s, silent, real frames from the kit, the gallery and the other films. Built on `@launch/kit`. | `out/launch-video.mp4` |
 | `synteq-video/` | The Synteq launch film, rebuilt frame-matched against `ref/film.mp4` (38.9 s, 60 fps). | `out/synteq.mp4` |
 | `venmo-video/` | A Venmo film rebuilt against `ref/source.mp4` (10.7 s, 60 fps). | `out/venmo.mp4` |
 
