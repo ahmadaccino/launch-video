@@ -1,0 +1,204 @@
+<!-- Built from src/scenes/s03-sheet.ts; edit the source, not this file. -->
+<template>
+  <style>
+    @font-face {
+      font-family: "Inter";
+      src: url("assets/fonts/inter-text-var.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "JetBrains Mono";
+      src: url("assets/fonts/jetbrains-mono-var.woff2") format("woff2");
+      font-weight: 100 800;
+      font-style: normal;
+      font-display: block;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+        @font-face {
+      font-family: "Inter";
+      src: url("assets/fonts/inter-text-var.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "JetBrains Mono";
+      src: url("assets/fonts/jetbrains-mono-var.woff2") format("woff2");
+      font-weight: 100 800;
+      font-style: normal;
+      font-display: block;
+    }
+        .paper {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(1150px 820px at 16% 6%, #fbf6ea 0%, rgba(251, 246, 234, 0) 62%),
+        radial-gradient(900px 700px at 92% 104%, #e3d8c6 0%, rgba(227, 216, 198, 0) 58%),
+        #efe9dc;
+    }
+    .grain {
+      position: absolute;
+      inset: 0;
+      mix-blend-mode: multiply;
+      opacity: 0.16;
+      pointer-events: none;
+    }
+        .print {
+      position: absolute;
+      background: #fffdf8;
+      padding: 11px 11px 9px;
+      box-shadow: 0 22px 44px rgba(64, 42, 20, 0.2), 0 2px 5px rgba(64, 42, 20, 0.14);
+    }
+    .print img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+    .print .no {
+      font: 400 20px/1.2 "JetBrains Mono", monospace;
+      opacity: 0.82;
+      letter-spacing: 0.02em;
+      color: #5f564b;
+      padding-top: 7px;
+    }
+    .print.ringed .no {
+      color: #d93b23;
+    }
+    .strip {
+      position: absolute;
+      background: #15110d;
+      padding: 12px 18px;
+      box-shadow: 0 26px 50px rgba(52, 34, 16, 0.26), 0 3px 6px rgba(52, 34, 16, 0.18);
+    }
+    .strip .holes {
+      height: 14px;
+      background: repeating-linear-gradient(90deg, #efe9dc 0 13px, transparent 13px 33px);
+    }
+    .strip .frames {
+      display: flex;
+      gap: 14px;
+      padding: 10px 0;
+    }
+    .strip .fr {
+      position: relative;
+    }
+    .strip .fr img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+    .strip .fr-no {
+      position: absolute;
+      right: 4px;
+      bottom: 3px;
+      font: 400 13px/1 "JetBrains Mono", monospace;
+      color: #fffdf8;
+      background: rgba(12, 9, 6, 0.72);
+      padding: 2px 4px;
+    }
+        #s03-grain { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22256%22%20height%3D%22256%22%3E%3Cfilter%20id%3D%22n%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%20color-interpolation-filters%3D%22sRGB%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%220.8%22%20numOctaves%3D%222%22%20seed%3D%223%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20type%3D%22matrix%22%20values%3D%220.33%200.34%200.33%200%200%200.33%200.34%200.33%200%200%200.33%200.34%200.33%200%200%200%200%200%200%201%22%2F%3E%3CfeComponentTransfer%3E%3CfeFuncR%20type%3D%22linear%22%20slope%3D%222.4%22%20intercept%3D%22-0.700%22%2F%3E%3CfeFuncG%20type%3D%22linear%22%20slope%3D%222.4%22%20intercept%3D%22-0.700%22%2F%3E%3CfeFuncB%20type%3D%22linear%22%20slope%3D%222.4%22%20intercept%3D%22-0.700%22%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20filter%3D%22url(%23n)%22%2F%3E%3C%2Fsvg%3E"); }
+        #s03-table { position: absolute; left: 60px; top: 24px; width: 2188px; height: 1120px; rotate: -1.6deg; transform-origin: 0 0; }
+        #s03-line { position: absolute; left: 70px; top: 1004px; color: #16130f; font-family: "Inter", system-ui, sans-serif; font-weight: 500; font-size: 118px; line-height: 1; letter-spacing: -0.045em; white-space: nowrap; }
+        #s03-line .word { display: inline-block; }
+        #s03-ring { position: absolute; left: 726px; top: 472px; width: 740px; height: 500px; overflow: visible; }
+        #s03-p5 { transform-origin: 50% 50%; }
+        #s03-vignette { position: absolute; inset: 0; background: radial-gradient(120% 90% at 50% 40%, rgba(0, 0, 0, 0) 58%, rgba(60, 40, 20, 0.14) 100%); }
+  </style>
+  <div id="root" data-composition-id="s03-sheet" data-width="1920" data-height="1080">
+      <div class="paper"></div>
+      <div id="s03-table">
+        <div id="s03-p1" class="print" style="left:70px;top:70px;width:636px;rotate:0deg">
+      <img src="assets/stills/doom-game.jpg" alt="" data-layout-ignore />
+      <div class="no" data-layout-ignore>doom 0360</div>
+    </div>
+        <div id="s03-p2" class="print" style="left:776px;top:70px;width:636px;rotate:0deg">
+      <img src="assets/stills/gallery-cards.jpg" alt="" data-layout-ignore />
+      <div class="no" data-layout-ignore>gallery 0540</div>
+    </div>
+        <div id="s03-p3" class="print" style="left:1482px;top:70px;width:636px;rotate:0deg">
+      <img src="assets/stills/doom-plate.jpg" alt="" data-layout-ignore />
+      <div class="no" data-layout-ignore>doom 0720</div>
+    </div>
+        <div id="s03-p4" class="print" style="left:70px;top:522px;width:636px;rotate:0deg">
+      <img src="assets/stills/gallery-large.jpg" alt="" data-layout-ignore />
+      <div class="no" data-layout-ignore>gallery 0450</div>
+    </div>
+        <div id="s03-p5" class="print" style="left:776px;top:522px;width:636px;rotate:0deg">
+      <img src="assets/stills/doom-corridor.jpg" alt="" data-layout-ignore />
+      <div class="no" data-layout-ignore>doom 0540</div>
+    </div>
+        <div id="s03-p6" class="print" style="left:1482px;top:522px;width:636px;rotate:0deg">
+      <img src="assets/stills/grok-mark.jpg" alt="" data-layout-ignore />
+      <div class="no" data-layout-ignore>grok 0500</div>
+    </div>
+        <div id="s03-line"><span class="word" id="s03-line-0">One</span> <span class="word" id="s03-line-1">frame</span> <span class="word" id="s03-line-2">to</span> <span class="word" id="s03-line-3">build</span> <span class="word" id="s03-line-4">towards.</span></div>
+        <svg id="s03-ring" viewBox="0 0 740 500" fill="none" aria-hidden="true">
+          <path pathLength="1" d="M 376 18 C 532 14 706 88 710 238 C 714 388 548 470 360 472 C 172 474 18 388 16 242 C 14 98 180 24 338 18 C 354 17 366 17 376 18" stroke="#d93b23" stroke-width="9" stroke-linecap="butt" stroke-dasharray="1" stroke-dashoffset="1" transform="rotate(-1.4 370 250)" />
+        </svg>
+      </div>
+      <div id="s03-vignette"></div>
+      <div class="grain" id="s03-grain"></div>
+  </div>
+  <script>
+(() => {
+  var __create = Object.create;
+  var __getProtoOf = Object.getPrototypeOf;
+  var __defProp = Object.defineProperty;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  function __accessProp(key) {
+    return this[key];
+  }
+  var __toESMCache_node;
+  var __toESMCache_esm;
+  var __toESM = (mod, isNodeMode, target) => {
+    var canCache = mod != null && typeof mod === "object";
+    if (canCache) {
+      var cache = isNodeMode ? __toESMCache_node ??= new WeakMap : __toESMCache_esm ??= new WeakMap;
+      var cached = cache.get(mod);
+      if (cached)
+        return cached;
+    }
+    target = mod != null ? __create(__getProtoOf(mod)) : {};
+    const to = isNodeMode || !mod || !mod.__esModule || !__hasOwnProp.call(mod, "default") ? __defProp(target, "default", { value: mod, enumerable: true }) : target;
+    if (mod && typeof mod === "object" || typeof mod === "function") {
+      for (let key of __getOwnPropNames(mod))
+        if (!__hasOwnProp.call(to, key))
+          __defProp(to, key, {
+            get: __accessProp.bind(mod, key),
+            enumerable: true
+          });
+    }
+    if (canCache)
+      cache.set(mod, to);
+    return to;
+  };
+  var __commonJS = (cb, mod) => () => (mod || cb((mod = { exports: {} }).exports, mod), mod.exports);
+
+  // launch-kit:@launch/kit
+  var require_kit = __commonJS(function(exports, module) {
+    module.exports = window.LaunchKit;
+  });
+
+  // src/scenes/s03-sheet.runtime.ts
+  var import_kit = __toESM(require_kit(), 1);
+  var S = import_kit.createScene("s03-sheet", 30);
+  var cam = import_kit.camera(S, S.$("#s03-table"), { frame: [1920, 1080], x: 520, y: 260, zoom: 1.55 });
+  cam.to(0, 58, { x: 1125, y: 645, zoom: 0.8 }, import_kit.ease.inOut);
+  cam.creep(58, 130, 0.018);
+  import_kit.wordReveal(S, "s03-line", 5, { at: 52, style: "ink", gap: 3.5 });
+  import_kit.drawOn(S, S.$("#s03-ring path"), { at: 80, dur: 22, easing: import_kit.ease.inOut });
+  S.tw("#s03-p5", { scale: [1, 3.4] }, 120, 138, import_kit.ease.travel);
+  S.done(138);
+})();
+
+  </script>
+</template>
