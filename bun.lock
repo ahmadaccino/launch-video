@@ -42,6 +42,17 @@
         "typescript": "5.9.3",
       },
     },
+    "launch-video-film": {
+      "name": "launch-video-film",
+      "dependencies": {
+        "@launch/kit": "workspace:*",
+        "gsap": "3.15.1",
+      },
+      "devDependencies": {
+        "@types/bun": "1.4.5",
+        "typescript": "5.9.3",
+      },
+    },
     "packages/gallery": {
       "name": "@launch/gallery",
       "dependencies": {
@@ -192,6 +203,8 @@
     "grokbot-video-2": ["grokbot-video-2@workspace:grokbot-video-2"],
 
     "gsap": ["gsap@3.15.1", "", {}, "sha512-63yjWRFWj3QRP1UOuD8kcidCcy3nxb1mMRpwHr/xJRvPfm9GtWOXFAYUiL0ro1fgPq2nY53LR+98pAgy9BumBg=="],
+
+    "launch-video-film": ["launch-video-film@workspace:launch-video-film"],
 
     "mitt": ["mitt@3.0.1", "", {}, "sha512-vKivATfr97l2/QBCYAkXYDbrIWPM2IIKEl7YPhjCvKlG3kE2gm+uBo6nEXK3M5/Ffh/FLpKExzOQ3JJoJGFKBw=="],
 

@@ -1,0 +1,183 @@
+<!-- Built from src/scenes/s01-claim.ts; edit the source, not this file. -->
+<template>
+  <style>
+    @font-face {
+      font-family: "Inter";
+      src: url("assets/fonts/inter-text-var.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "JetBrains Mono";
+      src: url("assets/fonts/jetbrains-mono-var.woff2") format("woff2");
+      font-weight: 100 800;
+      font-style: normal;
+      font-display: block;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+        @font-face {
+      font-family: "Inter";
+      src: url("assets/fonts/inter-text-var.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "JetBrains Mono";
+      src: url("assets/fonts/jetbrains-mono-var.woff2") format("woff2");
+      font-weight: 100 800;
+      font-style: normal;
+      font-display: block;
+    }
+        .paper {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(1150px 820px at 16% 6%, #fbf6ea 0%, rgba(251, 246, 234, 0) 62%),
+        radial-gradient(900px 700px at 92% 104%, #e3d8c6 0%, rgba(227, 216, 198, 0) 58%),
+        #efe9dc;
+    }
+    .grain {
+      position: absolute;
+      inset: 0;
+      mix-blend-mode: multiply;
+      opacity: 0.16;
+      pointer-events: none;
+    }
+        .print {
+      position: absolute;
+      background: #fffdf8;
+      padding: 11px 11px 9px;
+      box-shadow: 0 22px 44px rgba(64, 42, 20, 0.2), 0 2px 5px rgba(64, 42, 20, 0.14);
+    }
+    .print img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+    .print .no {
+      font: 400 20px/1.2 "JetBrains Mono", monospace;
+      opacity: 0.82;
+      letter-spacing: 0.02em;
+      color: #5f564b;
+      padding-top: 7px;
+    }
+    .print.ringed .no {
+      color: #d93b23;
+    }
+    .strip {
+      position: absolute;
+      background: #15110d;
+      padding: 12px 18px;
+      box-shadow: 0 26px 50px rgba(52, 34, 16, 0.26), 0 3px 6px rgba(52, 34, 16, 0.18);
+    }
+    .strip .holes {
+      height: 14px;
+      background: repeating-linear-gradient(90deg, #efe9dc 0 13px, transparent 13px 33px);
+    }
+    .strip .frames {
+      display: flex;
+      gap: 14px;
+      padding: 10px 0;
+    }
+    .strip .fr {
+      position: relative;
+    }
+    .strip .fr img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+    }
+    .strip .fr-no {
+      position: absolute;
+      right: 4px;
+      bottom: 3px;
+      font: 400 13px/1 "JetBrains Mono", monospace;
+      color: #fffdf8;
+      background: rgba(12, 9, 6, 0.72);
+      padding: 2px 4px;
+    }
+        #s01-grain { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22256%22%20height%3D%22256%22%3E%3Cfilter%20id%3D%22n%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%20color-interpolation-filters%3D%22sRGB%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%220.8%22%20numOctaves%3D%222%22%20seed%3D%223%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20type%3D%22matrix%22%20values%3D%220.33%200.34%200.33%200%200%200.33%200.34%200.33%200%200%200.33%200.34%200.33%200%200%200%200%200%200%201%22%2F%3E%3CfeComponentTransfer%3E%3CfeFuncR%20type%3D%22linear%22%20slope%3D%222.4%22%20intercept%3D%22-0.700%22%2F%3E%3CfeFuncG%20type%3D%22linear%22%20slope%3D%222.4%22%20intercept%3D%22-0.700%22%2F%3E%3CfeFuncB%20type%3D%22linear%22%20slope%3D%222.4%22%20intercept%3D%22-0.700%22%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20filter%3D%22url(%23n)%22%2F%3E%3C%2Fsvg%3E"); }
+        .s01-line { position: absolute; left: 100px; color: #16130f; font-family: "Inter", system-ui, sans-serif; font-weight: 500; font-size: 206px; line-height: 0.96; letter-spacing: -0.05em; white-space: nowrap; }
+        .s01-line .word { display: inline-block; }
+        #s01-l1 { top: 214px; }
+        #s01-l2 { top: 442px; }
+        #s01-strip { position: absolute; left: 40px; top: 700px; }
+        #s01-vignette { position: absolute; inset: 0; background: radial-gradient(120% 90% at 50% 40%, rgba(0, 0, 0, 0) 58%, rgba(60, 40, 20, 0.14) 100%); }
+  </style>
+  <div id="root" data-composition-id="s01-claim" data-width="1920" data-height="1080">
+      <div class="paper"></div>
+      <div id="s01-l1" class="s01-line"><span class="word" id="s01-l1-0">This</span> <span class="word" id="s01-l1-1">film</span> <span class="word" id="s01-l1-2">is</span></div>
+      <div id="s01-l2" class="s01-line"><span class="word" id="s01-l2-0">source</span> <span class="word" id="s01-l2-1">code.</span></div>
+      <div id="s01-strip" class="strip" style="left:0px;top:0px;rotate:-3.4deg">
+      <div class="holes"></div>
+      <div class="frames" style="width:1588px"><div class="fr" style="width:520px"><img src="assets/stills/doom-game.jpg" alt="" data-layout-ignore /><span class="fr-no" data-layout-ignore>0360</span></div><div class="fr" style="width:520px"><img src="assets/stills/gallery-cards.jpg" alt="" data-layout-ignore /><span class="fr-no" data-layout-ignore>0540</span></div><div class="fr" style="width:520px"><img src="assets/stills/grok-call.jpg" alt="" data-layout-ignore /><span class="fr-no" data-layout-ignore>0300</span></div></div>
+      <div class="holes"></div>
+    </div>
+      <div id="s01-vignette"></div>
+      <div class="grain" id="s01-grain"></div>
+  </div>
+  <script>
+(() => {
+  var __create = Object.create;
+  var __getProtoOf = Object.getPrototypeOf;
+  var __defProp = Object.defineProperty;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  function __accessProp(key) {
+    return this[key];
+  }
+  var __toESMCache_node;
+  var __toESMCache_esm;
+  var __toESM = (mod, isNodeMode, target) => {
+    var canCache = mod != null && typeof mod === "object";
+    if (canCache) {
+      var cache = isNodeMode ? __toESMCache_node ??= new WeakMap : __toESMCache_esm ??= new WeakMap;
+      var cached = cache.get(mod);
+      if (cached)
+        return cached;
+    }
+    target = mod != null ? __create(__getProtoOf(mod)) : {};
+    const to = isNodeMode || !mod || !mod.__esModule || !__hasOwnProp.call(mod, "default") ? __defProp(target, "default", { value: mod, enumerable: true }) : target;
+    if (mod && typeof mod === "object" || typeof mod === "function") {
+      for (let key of __getOwnPropNames(mod))
+        if (!__hasOwnProp.call(to, key))
+          __defProp(to, key, {
+            get: __accessProp.bind(mod, key),
+            enumerable: true
+          });
+    }
+    if (canCache)
+      cache.set(mod, to);
+    return to;
+  };
+  var __commonJS = (cb, mod) => () => (mod || cb((mod = { exports: {} }).exports, mod), mod.exports);
+
+  // launch-kit:@launch/kit
+  var require_kit = __commonJS(function(exports, module) {
+    module.exports = window.LaunchKit;
+  });
+
+  // src/scenes/s01-claim.runtime.ts
+  var import_kit = __toESM(require_kit(), 1);
+  var S = import_kit.createScene("s01-claim", 30);
+  S.at(0, "#s01-l2", { opacity: 1 });
+  S.init("#s01-strip", { x: 1500, opacity: 0 });
+  S.at(24, "#s01-strip", { opacity: 1 });
+  S.tw("#s01-strip", { x: [1500, 0] }, 24, 44, import_kit.ease.sharp);
+  S.tw("#s01-strip", { rotate: [-9, -3.4] }, 24, 44, import_kit.ease.sharp);
+  import_kit.whipOut(S, "#s01-l1", { at: 66, dur: 10, y: -560, fade: true });
+  import_kit.whipOut(S, "#s01-l2", { at: 68, dur: 10, y: -560, fade: true });
+  S.tw("#s01-strip", { y: [0, -18] }, 66, 96, import_kit.ease.soft);
+  S.done(96);
+})();
+
+  </script>
+</template>

@@ -1,0 +1,120 @@
+<!-- Built from src/scenes/s05-file.ts; edit the source, not this file. -->
+<template>
+  <style>
+    @font-face {
+      font-family: "Inter";
+      src: url("assets/fonts/inter-text-var.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "JetBrains Mono";
+      src: url("assets/fonts/jetbrains-mono-var.woff2") format("woff2");
+      font-weight: 100 800;
+      font-style: normal;
+      font-display: block;
+    }
+    #root {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+    }
+        @font-face {
+      font-family: "Inter";
+      src: url("assets/fonts/inter-text-var.woff2") format("woff2");
+      font-weight: 100 900;
+      font-style: normal;
+      font-display: block;
+    }
+    @font-face {
+      font-family: "JetBrains Mono";
+      src: url("assets/fonts/jetbrains-mono-var.woff2") format("woff2");
+      font-weight: 100 800;
+      font-style: normal;
+      font-display: block;
+    }
+        .paper {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(1150px 820px at 16% 6%, #fbf6ea 0%, rgba(251, 246, 234, 0) 62%),
+        radial-gradient(900px 700px at 92% 104%, #e3d8c6 0%, rgba(227, 216, 198, 0) 58%),
+        #efe9dc;
+    }
+    .grain {
+      position: absolute;
+      inset: 0;
+      mix-blend-mode: multiply;
+      opacity: 0.16;
+      pointer-events: none;
+    }
+        #s05-grain { background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22256%22%20height%3D%22256%22%3E%3Cfilter%20id%3D%22n%22%20x%3D%220%22%20y%3D%220%22%20width%3D%22100%25%22%20height%3D%22100%25%22%20color-interpolation-filters%3D%22sRGB%22%3E%3CfeTurbulence%20type%3D%22fractalNoise%22%20baseFrequency%3D%220.8%22%20numOctaves%3D%222%22%20seed%3D%223%22%20stitchTiles%3D%22stitch%22%2F%3E%3CfeColorMatrix%20type%3D%22matrix%22%20values%3D%220.33%200.34%200.33%200%200%200.33%200.34%200.33%200%200%200.33%200.34%200.33%200%200%200%200%200%200%201%22%2F%3E%3CfeComponentTransfer%3E%3CfeFuncR%20type%3D%22linear%22%20slope%3D%222.4%22%20intercept%3D%22-0.700%22%2F%3E%3CfeFuncG%20type%3D%22linear%22%20slope%3D%222.4%22%20intercept%3D%22-0.700%22%2F%3E%3CfeFuncB%20type%3D%22linear%22%20slope%3D%222.4%22%20intercept%3D%22-0.700%22%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Crect%20width%3D%22100%25%22%20height%3D%22100%25%22%20filter%3D%22url(%23n)%22%2F%3E%3C%2Fsvg%3E"); }
+        #s05-line { position: absolute; left: 100px; top: 120px; color: #16130f; font-family: "Inter", system-ui, sans-serif; font-weight: 500; font-size: 118px; line-height: 1; letter-spacing: -0.05em; white-space: nowrap; }
+        #s05-line .word { display: inline-block; }
+        #s05-count { position: absolute; left: 88px; top: 300px; color: #16130f; font-family: "JetBrains Mono", monospace; font-weight: 500; font-size: 372px; line-height: 1; letter-spacing: -0.06em; font-variant-numeric: tabular-nums; }
+        #s05-rule { position: absolute; left: 100px; top: 736px; width: 980px; height: 10px; }
+        #s05-meta { position: absolute; left: 104px; top: 782px; color: #5f564b; font: 400 29px/1.55 "JetBrains Mono", monospace; letter-spacing: 0.06em; }
+        #s05-vignette { position: absolute; inset: 0; background: radial-gradient(120% 90% at 50% 40%, rgba(0, 0, 0, 0) 58%, rgba(60, 40, 20, 0.14) 100%); }
+  </style>
+  <div id="root" data-composition-id="s05-file" data-width="1920" data-height="1080">
+    <div class="paper"></div>
+    <div id="s05-line"><span class="word" id="s05-line-0">Every</span> <span class="word" id="s05-line-1">frame</span> <span class="word" id="s05-line-2">is</span> <span class="word" id="s05-line-3">a</span> <span class="word" id="s05-line-4">file.</span></div>
+    <div id="s05-count">0000</div>
+    <svg id="s05-rule" viewBox="0 0 980 10" fill="none" aria-hidden="true"><path pathLength="1" d="M 2 5 C 240 2, 520 8, 978 4" stroke="#d93b23" stroke-width="6" stroke-linecap="butt" stroke-dasharray="1" stroke-dashoffset="1" /></svg>
+    <div id="s05-meta">636 frames · 21.2 s · 30 fps · silent</div>
+    <div id="s05-vignette"></div>
+    <div class="grain" id="s05-grain"></div>
+  </div>
+  <script>
+(() => {
+  var __create = Object.create;
+  var __getProtoOf = Object.getPrototypeOf;
+  var __defProp = Object.defineProperty;
+  var __getOwnPropNames = Object.getOwnPropertyNames;
+  var __hasOwnProp = Object.prototype.hasOwnProperty;
+  function __accessProp(key) {
+    return this[key];
+  }
+  var __toESMCache_node;
+  var __toESMCache_esm;
+  var __toESM = (mod, isNodeMode, target) => {
+    var canCache = mod != null && typeof mod === "object";
+    if (canCache) {
+      var cache = isNodeMode ? __toESMCache_node ??= new WeakMap : __toESMCache_esm ??= new WeakMap;
+      var cached = cache.get(mod);
+      if (cached)
+        return cached;
+    }
+    target = mod != null ? __create(__getProtoOf(mod)) : {};
+    const to = isNodeMode || !mod || !mod.__esModule || !__hasOwnProp.call(mod, "default") ? __defProp(target, "default", { value: mod, enumerable: true }) : target;
+    if (mod && typeof mod === "object" || typeof mod === "function") {
+      for (let key of __getOwnPropNames(mod))
+        if (!__hasOwnProp.call(to, key))
+          __defProp(to, key, {
+            get: __accessProp.bind(mod, key),
+            enumerable: true
+          });
+    }
+    if (canCache)
+      cache.set(mod, to);
+    return to;
+  };
+  var __commonJS = (cb, mod) => () => (mod || cb((mod = { exports: {} }).exports, mod), mod.exports);
+
+  // launch-kit:@launch/kit
+  var require_kit = __commonJS(function(exports, module) {
+    module.exports = window.LaunchKit;
+  });
+
+  // src/scenes/s05-file.runtime.ts
+  var import_kit = __toESM(require_kit(), 1);
+  var S = import_kit.createScene("s05-file", 30);
+  import_kit.count(S, S.$("#s05-count"), { at: 2, dur: 30, from: 0, to: 636, format: (n) => String(Math.round(n)).padStart(4, "0") });
+  import_kit.wordReveal(S, "s05-line", 5, { at: 6, style: "on", gap: 4 });
+  import_kit.drawOn(S, S.$("#s05-rule path"), { at: 38, dur: 12, easing: import_kit.ease.inOut });
+  S.done(72);
+})();
+
+  </script>
+</template>
