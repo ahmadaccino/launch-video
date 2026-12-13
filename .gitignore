@@ -1,0 +1,34 @@
+node_modules/
+dist/
+.DS_Store
+.env*
+.crush/
+__pycache__/
+*.pyc
+
+# Scratch output under out/ is rebuilt; finished renders are kept.
+**/out/*
+!**/out/*.mp4
+**/out/seg.mp4
+
+# Extracted reference frames and caches: rebuild with `python3 tools/ref.py frames --ref NAME`.
+refs/*/frames/
+refs/*/diffs.npy
+
+# HyperFrames caches.
+.hyperframes/
+.thumbnails/
+.waveform-cache/
+
+# Reference study inside a film: the videos are kept, what is derived from them is not.
+*/ref/frames/
+*/ref/sheets/
+*/ref/crops/
+*/reference/frames/
+*/reference/sheets/
+*/reference/mine/
+*/reference/s/
+**/renders/_*
+*/ref/mine/
+*/ref/s/
+**/out/_*
